@@ -1,0 +1,441 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Special Birthday Surprise</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #ffd6e8 0%, #ffe6f0 100%);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            overflow: hidden;
+            position: relative;
+        }
+
+        .floating-shapes {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            overflow: hidden;
+            pointer-events: none;
+        }
+
+        .shape {
+            position: absolute;
+            opacity: 0.6;
+            animation: float 6s infinite ease-in-out;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0px) rotate(0deg); }
+            50% { transform: translateY(-20px) rotate(180deg); }
+        }
+
+        .container {
+            position: relative;
+            z-index: 1;
+            text-align: center;
+            padding: 20px;
+        }
+
+        .card {
+            background: white;
+            border-radius: 30px;
+            padding: 50px 40px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.1);
+            max-width: 500px;
+            margin: 0 auto;
+            position: relative;
+        }
+
+        .page {
+            display: none;
+        }
+
+        .page.active {
+            display: block;
+            animation: fadeIn 0.8s ease-in;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: scale(0.95); }
+            to { opacity: 1; transform: scale(1); }
+        }
+
+        h1 {
+            color: #d946a6;
+            font-size: 2.5em;
+            margin-bottom: 20px;
+            font-weight: 700;
+        }
+
+        .hearts {
+            font-size: 2em;
+            margin-bottom: 20px;
+        }
+
+        .loading-text {
+            color: #d946a6;
+            font-size: 1.5em;
+            margin: 30px 0;
+            font-weight: 600;
+        }
+
+        .emojis {
+            font-size: 2.5em;
+            margin-top: 20px;
+        }
+
+        .countdown-container {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 15px;
+            margin: 40px 0;
+        }
+
+        .countdown-box {
+            background: linear-gradient(135deg, #f8f8ff 0%, #fff 100%);
+            border-radius: 20px;
+            padding: 25px 15px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.08);
+        }
+
+        .countdown-number {
+            font-size: 3em;
+            color: #a855f7;
+            font-weight: bold;
+        }
+
+        .countdown-label {
+            color: #d946a6;
+            font-size: 0.9em;
+            margin-top: 5px;
+            font-weight: 600;
+        }
+
+        .countdown-icon {
+            font-size: 1.5em;
+            margin-top: 10px;
+        }
+
+        .subtitle {
+            color: #d946a6;
+            font-size: 1.3em;
+            margin: 20px 0;
+            font-weight: 600;
+        }
+
+        .message-box {
+            background: linear-gradient(135deg, #fce7f3 0%, #f3e7fc 100%);
+            border-radius: 20px;
+            padding: 25px;
+            margin: 30px 0;
+            color: #a855f7;
+            font-size: 1.1em;
+            line-height: 1.6;
+        }
+
+        .dots {
+            font-size: 2em;
+            color: #d946a6;
+            margin-top: 15px;
+        }
+
+        .gift-button {
+            background: linear-gradient(135deg, #ec4899 0%, #a855f7 100%);
+            color: white;
+            border: none;
+            border-radius: 50px;
+            padding: 20px 50px;
+            font-size: 1.3em;
+            font-weight: 600;
+            cursor: pointer;
+            box-shadow: 0 10px 30px rgba(236, 72, 153, 0.3);
+            transition: all 0.3s ease;
+            margin-top: 30px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .gift-button:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 15px 40px rgba(236, 72, 153, 0.4);
+        }
+
+        .gift-button:active {
+            transform: translateY(-1px);
+        }
+
+        .gift-icon {
+            font-size: 3em;
+            margin: 20px 0;
+        }
+
+        .star-icon {
+            position: absolute;
+            top: 10px;
+            right: 10px;
+            font-size: 1.5em;
+        }
+
+        .message-text {
+            color: #a855f7;
+            font-size: 1.1em;
+            line-height: 1.8;
+            margin: 30px 0;
+        }
+
+        .big-hearts {
+            font-size: 3em;
+            margin: 20px 0;
+            animation: pulse 1.5s infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.1); }
+        }
+
+        .confetti {
+            position: absolute;
+            width: 10px;
+            height: 10px;
+            border-radius: 50%;
+            animation: confettiFall 3s linear infinite;
+        }
+
+        @keyframes confettiFall {
+            to {
+                transform: translateY(100vh) rotate(360deg);
+            }
+        }
+
+        .arrow-icon {
+            display: inline-block;
+            margin-left: 10px;
+            transition: transform 0.3s ease;
+        }
+
+        .gift-button:hover .arrow-icon {
+            transform: translateX(5px);
+        }
+
+        @media (max-width: 600px) {
+            .card {
+                padding: 40px 25px;
+            }
+            
+            h1 {
+                font-size: 2em;
+            }
+            
+            .countdown-container {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="floating-shapes" id="floatingShapes"></div>
+    <div class="container">
+        <!-- Page 1: Loading -->
+        <div class="page active" id="page1">
+            <div class="card">
+                <div class="hearts">💗 💗 💗</div>
+                <div class="loading-text">Loading something<br>special...</div>
+                <div class="emojis">🎂 ✨ 🎁 💖 🌹</div>
+            </div>
+        </div>
+
+        <!-- Page 2: Countdown -->
+        <div class="page" id="page2">
+            <div class="card">
+                <h1>Your Special Day is Almost Here 💕</h1>
+                <div class="countdown-container">
+                    <div class="countdown-box">
+                        <div class="countdown-number" id="days">0</div>
+                        <div class="countdown-label">Days</div>
+                        <div class="countdown-icon">💜</div>
+                    </div>
+                    <div class="countdown-box">
+                        <div class="countdown-number" id="hours">0</div>
+                        <div class="countdown-label">Hours</div>
+                        <div class="countdown-icon">🎁</div>
+                    </div>
+                    <div class="countdown-box">
+                        <div class="countdown-number" id="minutes">0</div>
+                        <div class="countdown-label">Minutes</div>
+                        <div class="countdown-icon">🎂</div>
+                    </div>
+                    <div class="countdown-box">
+                        <div class="countdown-number" id="seconds">0</div>
+                        <div class="countdown-label">Seconds</div>
+                        <div class="countdown-icon">⭐</div>
+                    </div>
+                </div>
+                <div class="message-box">
+                    Just a little more... A small gift for my favorite person 💖
+                    <div class="dots">• • •</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Page 3: For You Button Page -->
+        <div class="page" id="page3">
+            <div class="card">
+                <h1>Your Special Day is Almost Here 💕</h1>
+                <div style="font-size: 2em; color: #d946a6; margin: 40px 0; font-weight: 700;">
+                    It's time!
+                </div>
+                <div class="message-box">
+                    Just a little more... A small gift for my favorite person 💖
+                    <div class="dots">• • •</div>
+                </div>
+                <button class="gift-button" onclick="showPage(4)">
+                    🎉 For you <span class="arrow-icon">→</span>
+                </button>
+            </div>
+        </div>
+
+        <!-- Page 4: Tap to Open Card -->
+        <div class="page" id="page4">
+            <div class="card">
+                <h1>Happiest Birthday Shanuuuuu🌷🌷💕💕</h1>
+                <div class="subtitle">🎂 ⭐ 💜</div>
+                <div class="subtitle">To Prettiest And Cutiest Person I Know</div>
+                <button class="gift-button" onclick="showPage(5)" style="position: relative; display: block;">
+                    <div class="star-icon">⭐</div>
+                    <div>Tap to open your card</div>
+                    <div class="gift-icon">🎁</div>
+                </button>
+                <div class="message-text">
+                    
+                    <br><br>
+                    Let's always stay like this... together, forever ♾️♾️
+                </div>
+            </div>
+        </div>
+
+        <!-- Page 5: Final - Opened Card Message -->
+        <div class="page" id="page5">
+            <div class="card">
+                <h1>Happiest Birthday Shanuuuuu🌷🌷💕💕</h1>
+                <div class="subtitle">🎂 ✨ 💜</div>
+                <div class="subtitle">To Prettiest And Cutiest Person I Know </div>
+                <div class="message-box" style="margin: 40px 0;">
+                     Just wanted to remind you—you're my favorite person and the best part of my life, I just can't explain your importance in my life in words, Thank you for beeing in my life🥰.
+                     My days are better, smiles are wider, and life is sweeter because of you.🌟
+                    I'm always with you and for you in any situation♾️♾️, And for irritating you😹
+                    No matter what happens.... I'm keeping our friendship exactly how it is🥰🥰
+                    Let's always stay like this... together, forever ♾️♾️
+                    <br><br>
+                    I hope your birthday is full of love, magic, and everything that makes you smile 💖
+                    <div class="big-hearts">❤️ 💕</div>
+                </div>
+                <div class="message-text">
+                    May every wish you make today come true. You deserve the world, and I'll always be here to remind you of that.
+                    <br><br>
+                    Let's always stay like this... together, forever 💍
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Create floating shapes
+        function createFloatingShapes() {
+            const container = document.getElementById('floatingShapes');
+            const shapes = ['💜', '💗', '⭐', '🌟'];
+            
+            for (let i = 0; i < 15; i++) {
+                const shape = document.createElement('div');
+                shape.className = 'shape';
+                shape.textContent = shapes[Math.floor(Math.random() * shapes.length)];
+                shape.style.left = Math.random() * 100 + '%';
+                shape.style.top = Math.random() * 100 + '%';
+                shape.style.fontSize = (Math.random() * 20 + 15) + 'px';
+                shape.style.animationDelay = Math.random() * 3 + 's';
+                shape.style.animationDuration = (Math.random() * 4 + 4) + 's';
+                container.appendChild(shape);
+            }
+        }
+
+        // Create confetti
+        function createConfetti() {
+            const colors = ['#ec4899', '#a855f7', '#fbbf24', '#34d399', '#60a5fa'];
+            for (let i = 0; i < 50; i++) {
+                setTimeout(() => {
+                    const confetti = document.createElement('div');
+                    confetti.className = 'confetti';
+                    confetti.style.left = Math.random() * 100 + '%';
+                    confetti.style.backgroundColor = colors[Math.floor(Math.random() * colors.length)];
+                    confetti.style.animationDelay = Math.random() * 2 + 's';
+                    document.body.appendChild(confetti);
+                    
+                    setTimeout(() => confetti.remove(), 3000);
+                }, i * 50);
+            }
+        }
+
+        let currentPage = 1;
+
+        function showPage(pageNum) {
+            document.querySelectorAll('.page').forEach(page => {
+                page.classList.remove('active');
+            });
+            document.getElementById('page' + pageNum).classList.add('active');
+            currentPage = pageNum;
+            
+            if (pageNum === 3 || pageNum === 4 || pageNum === 5) {
+                createConfetti();
+            }
+        }
+
+        // Page 1 to Page 2 after 3 seconds
+        setTimeout(() => {
+            showPage(2);
+            startCountdown();
+        }, 3000);
+
+        // Countdown logic
+        function startCountdown() {
+            // Set target date (you can change this to actual birthday)
+            const targetDate = new Date();
+            targetDate.setSeconds(targetDate.getSeconds() + 10); // 10 second countdown for demo
+            
+            const countdownInterval = setInterval(() => {
+                const now = new Date().getTime();
+                const distance = targetDate - now;
+                
+                if (distance < 0) {
+                    clearInterval(countdownInterval);
+                    showPage(3);
+                    return;
+                }
+                
+                const days = Math.floor(distance / (1000 * 60 * 60 * 24));
+                const hours = Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+                const minutes = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
+                const seconds = Math.floor((distance % (1000 * 60)) / 1000);
+                
+                document.getElementById('days').textContent = days;
+                document.getElementById('hours').textContent = hours;
+                document.getElementById('minutes').textContent = minutes;
+                document.getElementById('seconds').textContent = seconds;
+            }, 1000);
+        }
+
+        createFloatingShapes();
+    </script>
+</body>
+</html>
